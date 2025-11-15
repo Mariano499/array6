@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio Arrays 6</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-card">
+    <div class="Titulo">
+        <h2 class="exercise-title">
+            <input type="checkbox" checked disabled> Ejercicio 06: Mayor valor y su posición.
+        </h2>
+    </div>
+
+    <div class="instruction-box">
+        <p>Muestra la posición y el mayor valor de un array de 10 posiciones.</p>
+    </div>
+
+    <div class="array-display-box">
+        <p>Array: <span id="array-ejemplo">[15, 8, 23, 42, 7, 99, 14, 33, 50, 61]</span></p>
+    </div>
+
+    <div id="output-container" class="output-container">
+        <p class="click-instruction" id="click-instruction-text">Haz clic para buscar.</p>
+    </div>
+
+    <button class="action-button" onclick="buscarMayorYPosicion()">
+        Mayor y posición
+    </button>
+    </div>
+    
+    <script>
+    
+    function buscarMayorYPosicion() {
+    const miArray = [15, 8, 23, 42, 7, 99, 14, 33, 50, 61];
+    
+    let mayorValor = miArray[0]; 
+    let posicionMayor = 0; 
+    
+    const outputContainer = document.getElementById('output-container');
+    const instructionText = document.getElementById('click-instruction-text');
+
+    for (let i = 1; i < miArray.length; i++) {
+        const valorActual = miArray[i]; 
+        if (valorActual > mayorValor) {
+            mayorValor = valorActual; 
+            posicionMayor = i; 
+        }
+    }
+    
+    outputContainer.innerHTML = `
+        <p>☐ Mayor: ${mayorValor}</p>
+        <p>☐ Posición: ${posicionMayor}</p>
+    `;
+}
+
+    </script>
+
+</body>
+</html>
